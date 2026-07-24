@@ -17,7 +17,7 @@ app.add_middleware(
 class ComplaintRequest(BaseModel):
     text: str
 
-    groq_api_key = os.getenv("GROQ_API_KEY")
+    groq_api_key: str | None = os.getenv("GROQ_API_KEY")
 
 @app.post("/api/process-complaint")
 async def process_complaint(request: ComplaintRequest):
